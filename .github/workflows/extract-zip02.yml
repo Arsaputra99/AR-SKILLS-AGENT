@@ -1,0 +1,65 @@
+
+name: Extract ZIP 02 Data Contract
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-zip02:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP 02
+        run: |
+          set -euo pipefail
+
+          ZIP_FILE="AR_SKILLS_ZIP_02_DATA_CONTRACT.zip"
+          TEMP_DIR="$RUNNER_TEMP/zip02"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: ZIP 02 tidak ditemukan."
+            exit 1
+          fi
+
+          if [ -e "data_contract" ]; then
+            echo "ERROR: Folder data_contract sudah wujud."
+            echo "Tidak akan menimpa fail sedia ada."
+            exit 1
+          fi
+
+          mkdir -p "$TEMP_DIR"
+          unzip -q "$ZIP_FILE" -d "$TEMP_DIR"
+
+          SOURCE_DIR=$(find "$TEMP_DIR" -type d -name "data_contract" -print -quit)
+
+          if [ -z "$SOURCE_DIR" ]; then
+            echo "ERROR: Folder data_contract tidak dijumpai dalam ZIP."
+            echo "Sila periksa struktur ZIP."
+            exit 1
+          fi
+
+          cp -a "$SOURCE_DIR" ./data_contract
+
+          echo "ZIP 02 berjaya diekstrak."
+
+      - name: Commit extracted folder
+        run: |
+          set -e
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data_contract
+
+          git commit -m "Install ZIP 02 Data Contract" || {
+            echo "Tiada perubahan untuk disimpan."
+            exit 1
+          }
+
+          git push
