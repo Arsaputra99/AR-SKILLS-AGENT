@@ -1,0 +1,28 @@
+{
+  "project_name": "AR SKILLS AGENT",
+  "primary_language": "id-ID",
+  "genres": [
+    "horor",
+    "sejarah",
+    "perang",
+    "misteri",
+    "dokumenter"
+  ],
+  "api_budget": {
+    "currency": "MYR",
+    "initial_target": 0
+  },
+  "formats": {
+    "long_video": {
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "target_duration_seconds": 600
+    },
+    "shorts": {
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "target_duration_seconds": 60
+    }
+  },
+  "automation_mode": "development"
+}
