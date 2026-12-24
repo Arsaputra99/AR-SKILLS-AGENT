@@ -1,0 +1,42 @@
+# Rahasia dan kredensial
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+*token*.json
+*api_key*
+*apikey*
+
+# Cache dan dependensi
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+node_modules/
+*.log
+tmp/
+.DS_Store
+
+# Media berukuran besar
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.psd
+*.zip
+
+# Data produksi lokal
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
