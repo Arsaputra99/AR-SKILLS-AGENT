@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:publishing",
+  "title": "Publishing Schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "manual_upload",
+        "api_upload"
+      ]
+    },
+    "privacy_status": {
+      "type": "string",
+      "enum": [
+        "private",
+        "unlisted",
+        "public"
+      ]
+    },
+    "publish_state": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "scheduled",
+        "published"
+      ]
+    },
+    "video_path": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/relative_path"
+    },
+    "made_for_kids": {
+      "type": "boolean"
+    },
+    "contains_synthetic_media": {
+      "type": "boolean"
+    },
+    "human_approved": {
+      "type": "boolean"
+    },
+    "scheduled_at": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+    },
+    "video_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    }
+  },
+  "required": [
+    "mode",
+    "privacy_status",
+    "publish_state",
+    "video_path",
+    "made_for_kids",
+    "contains_synthetic_media",
+    "human_approved"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "publish_state": {
+            "const": "scheduled"
+          }
+        },
+        "required": [
+          "publish_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "scheduled_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publish_state": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "publish_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "video_url"
+        ]
+      }
+    }
+  ]
+}

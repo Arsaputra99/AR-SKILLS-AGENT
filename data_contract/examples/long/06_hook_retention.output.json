@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "hook_retention",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "hook_text": "Konon, jangan pernah menghitung bunyi loncengnya.",
+    "hook_duration_seconds": 5,
+    "retention_points": [
+      {
+        "segment_id": "seg_002",
+        "at_second": 100.0,
+        "technique": "open_loop",
+        "note": "Tahan jawaban"
+      }
+    ],
+    "cta_text": "Tulis pendapatmu di komentar."
+  },
+  "errors": []
+}

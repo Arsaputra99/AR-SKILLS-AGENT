@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:content_strategy",
+  "title": "Content Strategy Schema",
+  "type": "object",
+  "properties": {
+    "selected_idea_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+    },
+    "working_title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "niche": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/niche"
+    },
+    "target_audience": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "tone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "target_duration_seconds": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 630
+    },
+    "key_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "selected_idea_id",
+    "working_title",
+    "niche",
+    "target_audience",
+    "objective",
+    "tone",
+    "target_duration_seconds",
+    "key_questions"
+  ],
+  "additionalProperties": false
+}

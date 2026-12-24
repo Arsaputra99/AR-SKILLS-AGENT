@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:script_writing",
+  "title": "Script Data Schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "language": {
+      "const": "id"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "section_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "segment_id",
+          "section_id",
+          "narration",
+          "duration_seconds",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "title",
+    "language",
+    "segments"
+  ],
+  "additionalProperties": false
+}

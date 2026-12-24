@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "research",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "topic": "Lonceng di Desa Fiktif (rekaan)",
+    "sources": [
+      {
+        "source_id": "src_001",
+        "title": "Sumber contoh, bukan sumber nyata",
+        "url": "https://example.com/contoh",
+        "accessed_at": "2026-12-24T10:00:00+07:00"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "fact_001",
+        "statement": "Dalam cerita rekaan ini, lonceng berbunyi tengah malam.",
+        "claim_type": "legend",
+        "source_ids": [
+          "src_001"
+        ],
+        "confidence": "low"
+      }
+    ],
+    "open_questions": []
+  },
+  "errors": []
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:visual_prompt",
+  "title": "Visual Prompt Schema",
+  "type": "object",
+  "properties": {
+    "style": {
+      "const": "cinematic_realistic_3d_animation"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16"
+      ]
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "appearance": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "character_id",
+          "name",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "prompt_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "segment_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "negative_prompt": {
+            "type": "string"
+          },
+          "character_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "prompt_id",
+          "segment_id",
+          "prompt",
+          "negative_prompt",
+          "character_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "style",
+    "aspect_ratio",
+    "characters",
+    "prompts"
+  ],
+  "additionalProperties": false
+}

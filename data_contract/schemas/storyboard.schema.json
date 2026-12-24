@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:storyboard",
+  "title": "Storyboard Schema",
+  "type": "object",
+  "properties": {
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "prompt_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "track_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "shot_type": {
+            "type": "string",
+            "enum": [
+              "wide",
+              "medium",
+              "close_up",
+              "extreme_close_up",
+              "aerial",
+              "over_shoulder"
+            ]
+          },
+          "camera_motion": {
+            "type": "string",
+            "enum": [
+              "static",
+              "pan",
+              "tilt",
+              "zoom_in",
+              "zoom_out",
+              "dolly"
+            ]
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "fade",
+              "dissolve"
+            ]
+          }
+        },
+        "required": [
+          "scene_id",
+          "prompt_id",
+          "track_id",
+          "start_seconds",
+          "duration_seconds",
+          "shot_type",
+          "camera_motion",
+          "transition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "aspect_ratio",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

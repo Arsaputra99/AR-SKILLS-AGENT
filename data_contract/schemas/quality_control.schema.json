@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:quality_control",
+  "title": "Quality Control Schema",
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "enum": [
+              "factual_accuracy",
+              "originality",
+              "policy_safety",
+              "audio",
+              "visual",
+              "duration",
+              "metadata"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_id",
+          "result",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 7
+    },
+    "reviewed_by": {
+      "type": "string",
+      "enum": [
+        "automated",
+        "human",
+        "hybrid"
+      ]
+    }
+  },
+  "required": [
+    "verdict",
+    "checks",
+    "reviewed_by"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "verdict": {
+        "const": "approved"
+      }
+    },
+    "required": [
+      "verdict"
+    ]
+  },
+  "then": {
+    "properties": {
+      "checks": {
+        "items": {
+          "properties": {
+            "result": {
+              "const": "pass"
+            }
+          }
+        }
+      }
+    }
+  }
+}

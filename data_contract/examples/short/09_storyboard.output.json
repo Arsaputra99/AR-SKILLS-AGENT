@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_short",
+  "content_format": "short",
+  "skill_name": "storyboard",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "aspect_ratio": "9:16",
+    "scenes": [
+      {
+        "scene_id": "scn_001",
+        "prompt_id": "vpr_001",
+        "track_id": "trk_001",
+        "start_seconds": 0.0,
+        "duration_seconds": 20.0,
+        "shot_type": "wide",
+        "camera_motion": "dolly",
+        "transition": "fade"
+      },
+      {
+        "scene_id": "scn_002",
+        "prompt_id": "vpr_002",
+        "track_id": "trk_002",
+        "start_seconds": 20.0,
+        "duration_seconds": 20.0,
+        "shot_type": "wide",
+        "camera_motion": "dolly",
+        "transition": "fade"
+      },
+      {
+        "scene_id": "scn_003",
+        "prompt_id": "vpr_003",
+        "track_id": "trk_003",
+        "start_seconds": 40.0,
+        "duration_seconds": 20.0,
+        "shot_type": "wide",
+        "camera_motion": "dolly",
+        "transition": "fade"
+      }
+    ]
+  },
+  "errors": []
+}

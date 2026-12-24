@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:story_architecture",
+  "title": "Story Architecture Schema",
+  "type": "object",
+  "properties": {
+    "logline": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "structure": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "setup",
+              "rising",
+              "climax",
+              "resolution",
+              "cta"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "section_id",
+          "purpose",
+          "summary",
+          "duration_seconds",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "logline",
+    "structure",
+    "sections"
+  ],
+  "additionalProperties": false
+}

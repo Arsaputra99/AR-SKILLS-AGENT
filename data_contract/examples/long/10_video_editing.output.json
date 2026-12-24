@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "video_editing",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "output_path": "output/contoh_long.mp4",
+    "aspect_ratio": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 600,
+    "timeline": [
+      {
+        "scene_id": "scn_001",
+        "asset_path": "assets/video/scn_001.mp4",
+        "start_seconds": 0.0,
+        "duration_seconds": 100.0
+      },
+      {
+        "scene_id": "scn_002",
+        "asset_path": "assets/video/scn_002.mp4",
+        "start_seconds": 100.0,
+        "duration_seconds": 100.0
+      },
+      {
+        "scene_id": "scn_003",
+        "asset_path": "assets/video/scn_003.mp4",
+        "start_seconds": 200.0,
+        "duration_seconds": 100.0
+      },
+      {
+        "scene_id": "scn_004",
+        "asset_path": "assets/video/scn_004.mp4",
+        "start_seconds": 300.0,
+        "duration_seconds": 100.0
+      },
+      {
+        "scene_id": "scn_005",
+        "asset_path": "assets/video/scn_005.mp4",
+        "start_seconds": 400.0,
+        "duration_seconds": 100.0
+      },
+      {
+        "scene_id": "scn_006",
+        "asset_path": "assets/video/scn_006.mp4",
+        "start_seconds": 500.0,
+        "duration_seconds": 100.0
+      }
+    ],
+    "subtitle_path": "output/contoh_long.srt",
+    "render_status": "rendered"
+  },
+  "errors": []
+}

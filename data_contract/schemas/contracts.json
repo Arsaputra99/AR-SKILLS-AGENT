@@ -1,0 +1,137 @@
+{
+  "contract_version": "1.0.0",
+  "skills": [
+    {
+      "order": 1,
+      "skill_name": "trend_research",
+      "input_schema": "trend_research.input",
+      "output_schema": "trend_research.output",
+      "depends_on": []
+    },
+    {
+      "order": 2,
+      "skill_name": "content_strategy",
+      "input_schema": "content_strategy.input",
+      "output_schema": "content_strategy.output",
+      "depends_on": [
+        "trend_research"
+      ]
+    },
+    {
+      "order": 3,
+      "skill_name": "research",
+      "input_schema": "research.input",
+      "output_schema": "research.output",
+      "depends_on": [
+        "content_strategy"
+      ]
+    },
+    {
+      "order": 4,
+      "skill_name": "story_architecture",
+      "input_schema": "story_architecture.input",
+      "output_schema": "story_architecture.output",
+      "depends_on": [
+        "content_strategy",
+        "research"
+      ]
+    },
+    {
+      "order": 5,
+      "skill_name": "script_writing",
+      "input_schema": "script_writing.input",
+      "output_schema": "script_writing.output",
+      "depends_on": [
+        "research",
+        "story_architecture"
+      ]
+    },
+    {
+      "order": 6,
+      "skill_name": "hook_retention",
+      "input_schema": "hook_retention.input",
+      "output_schema": "hook_retention.output",
+      "depends_on": [
+        "story_architecture",
+        "script_writing"
+      ]
+    },
+    {
+      "order": 7,
+      "skill_name": "voice_over",
+      "input_schema": "voice_over.input",
+      "output_schema": "voice_over.output",
+      "depends_on": [
+        "script_writing",
+        "hook_retention"
+      ]
+    },
+    {
+      "order": 8,
+      "skill_name": "visual_prompt",
+      "input_schema": "visual_prompt.input",
+      "output_schema": "visual_prompt.output",
+      "depends_on": [
+        "script_writing",
+        "voice_over"
+      ]
+    },
+    {
+      "order": 9,
+      "skill_name": "storyboard",
+      "input_schema": "storyboard.input",
+      "output_schema": "storyboard.output",
+      "depends_on": [
+        "voice_over",
+        "visual_prompt"
+      ]
+    },
+    {
+      "order": 10,
+      "skill_name": "video_editing",
+      "input_schema": "video_editing.input",
+      "output_schema": "video_editing.output",
+      "depends_on": [
+        "voice_over",
+        "storyboard"
+      ]
+    },
+    {
+      "order": 11,
+      "skill_name": "seo_metadata",
+      "input_schema": "seo_metadata.input",
+      "output_schema": "seo_metadata.output",
+      "depends_on": [
+        "content_strategy",
+        "script_writing",
+        "video_editing"
+      ]
+    },
+    {
+      "order": 12,
+      "skill_name": "quality_control",
+      "input_schema": "quality_control.input",
+      "output_schema": "quality_control.output",
+      "depends_on": [
+        "research",
+        "script_writing",
+        "voice_over",
+        "visual_prompt",
+        "storyboard",
+        "video_editing",
+        "seo_metadata"
+      ]
+    },
+    {
+      "order": 13,
+      "skill_name": "publishing",
+      "input_schema": "publishing.input",
+      "output_schema": "publishing.output",
+      "depends_on": [
+        "video_editing",
+        "seo_metadata",
+        "quality_control"
+      ]
+    }
+  ]
+}

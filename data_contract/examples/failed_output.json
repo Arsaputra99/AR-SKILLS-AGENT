@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "voice_over",
+  "status": "failed",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": null,
+  "errors": [
+    {
+      "code": "tool_unavailable",
+      "message": "Mesin TTS tidak tersedia",
+      "severity": "error",
+      "skill_name": "voice_over",
+      "retryable": true,
+      "occurred_at": "2026-12-24T10:00:00+07:00"
+    }
+  ]
+}

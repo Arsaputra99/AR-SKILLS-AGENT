@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:voice_over",
+  "title": "Voice Over Schema",
+  "type": "object",
+  "properties": {
+    "voice": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "voice_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "locale": {
+          "const": "id-ID"
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "engine",
+        "voice_name",
+        "locale",
+        "rate"
+      ],
+      "additionalProperties": false
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "track_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "segment_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "audio_path": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/relative_path"
+          }
+        },
+        "required": [
+          "track_id",
+          "segment_id",
+          "text",
+          "start_seconds",
+          "duration_seconds",
+          "audio_path"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "voice",
+    "tracks"
+  ],
+  "additionalProperties": false
+}

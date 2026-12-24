@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "script_writing",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "config": {
+    "schema_version": "1.0.0",
+    "project_id": "prj_ar_skills",
+    "project_name": "AR SKILLS PROJECT",
+    "niches": [
+      "horror",
+      "history",
+      "mystery",
+      "legends",
+      "warfare"
+    ],
+    "language": "id",
+    "locale": "id-ID",
+    "platform": "youtube",
+    "visual_style": "cinematic_realistic_3d_animation",
+    "formats": {
+      "long": {
+        "duration_seconds": 600,
+        "aspect_ratio": "16:9"
+      },
+      "short": {
+        "max_duration_seconds": 180,
+        "aspect_ratio": "9:16"
+      }
+    },
+    "automation": {
+      "level": "maximum",
+      "manual_publish_approval": true
+    },
+    "budget": {
+      "paid_api_required": false,
+      "monthly_cost_limit_myr": 0
+    }
+  },
+  "payload": {
+    "research": {
+      "topic": "Lonceng di Desa Fiktif (rekaan)",
+      "sources": [
+        {
+          "source_id": "src_001",
+          "title": "Sumber contoh, bukan sumber nyata",
+          "url": "https://example.com/contoh",
+          "accessed_at": "2026-12-24T10:00:00+07:00"
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "fact_001",
+          "statement": "Dalam cerita rekaan ini, lonceng berbunyi tengah malam.",
+          "claim_type": "legend",
+          "source_ids": [
+            "src_001"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "open_questions": []
+    },
+    "story_architecture": {
+      "logline": "Bunyi lonceng mengusik sebuah desa rekaan.",
+      "structure": "hook-setup-rising-climax-resolution",
+      "sections": [
+        {
+          "section_id": "sec_001",
+          "purpose": "hook",
+          "summary": "Bagian 1",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "section_id": "sec_002",
+          "purpose": "setup",
+          "summary": "Bagian 2",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "section_id": "sec_003",
+          "purpose": "rising",
+          "summary": "Bagian 3",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "section_id": "sec_004",
+          "purpose": "rising",
+          "summary": "Bagian 4",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "section_id": "sec_005",
+          "purpose": "climax",
+          "summary": "Bagian 5",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "section_id": "sec_006",
+          "purpose": "resolution",
+          "summary": "Bagian 6",
+          "duration_seconds": 100.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        }
+      ]
+    }
+  },
+  "errors": []
+}

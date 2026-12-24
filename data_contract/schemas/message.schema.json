@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:message",
+  "title": "Inter-Skill Communication Protocol",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_[a-z0-9_]{3,80}$"
+    },
+    "schema_version": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/schema_version"
+    },
+    "project_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/project_id"
+    },
+    "content_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/content_id"
+    },
+    "from_skill": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/skill_name"
+    },
+    "to_skill": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/skill_name"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "sent_at": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+    },
+    "output": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "message_id",
+    "schema_version",
+    "project_id",
+    "content_id",
+    "from_skill",
+    "to_skill",
+    "attempt",
+    "sent_at",
+    "output"
+  ],
+  "additionalProperties": false
+}

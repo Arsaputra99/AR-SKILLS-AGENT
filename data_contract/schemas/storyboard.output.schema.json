@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:storyboard.output",
+  "title": "storyboard output contract",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/schema_version"
+    },
+    "project_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/project_id"
+    },
+    "content_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/content_id"
+    },
+    "content_format": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/content_format"
+    },
+    "skill_name": {
+      "const": "storyboard"
+    },
+    "status": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/status"
+    },
+    "created_at": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:arsk:schema:1:error"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "content_id",
+    "content_format",
+    "skill_name",
+    "status",
+    "created_at",
+    "data",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "urn:arsk:schema:1:storyboard"
+          },
+          "errors": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "needs_review"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "urn:arsk:schema:1:storyboard"
+          },
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "null"
+          },
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

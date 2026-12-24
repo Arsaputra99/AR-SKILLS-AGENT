@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:trend_research",
+  "title": "Trend Research Data Schema",
+  "type": "object",
+  "properties": {
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "idea_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "niche": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/niche"
+          },
+          "angle": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "unverified"
+            ]
+          },
+          "evidence_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https?://[^\\s]+$"
+            },
+            "minItems": 0
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "idea_id",
+          "title",
+          "niche",
+          "angle",
+          "evidence_status",
+          "evidence_urls",
+          "score"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "evidence_status": {
+              "const": "verified"
+            }
+          },
+          "required": [
+            "evidence_status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "evidence_urls": {
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "ideas"
+  ],
+  "additionalProperties": false
+}

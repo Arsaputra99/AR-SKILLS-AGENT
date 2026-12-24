@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "publishing",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "config": {
+    "schema_version": "1.0.0",
+    "project_id": "prj_ar_skills",
+    "project_name": "AR SKILLS PROJECT",
+    "niches": [
+      "horror",
+      "history",
+      "mystery",
+      "legends",
+      "warfare"
+    ],
+    "language": "id",
+    "locale": "id-ID",
+    "platform": "youtube",
+    "visual_style": "cinematic_realistic_3d_animation",
+    "formats": {
+      "long": {
+        "duration_seconds": 600,
+        "aspect_ratio": "16:9"
+      },
+      "short": {
+        "max_duration_seconds": 180,
+        "aspect_ratio": "9:16"
+      }
+    },
+    "automation": {
+      "level": "maximum",
+      "manual_publish_approval": true
+    },
+    "budget": {
+      "paid_api_required": false,
+      "monthly_cost_limit_myr": 0
+    }
+  },
+  "payload": {
+    "video_editing": {
+      "output_path": "output/contoh_long.mp4",
+      "aspect_ratio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 600,
+      "timeline": [
+        {
+          "scene_id": "scn_001",
+          "asset_path": "assets/video/scn_001.mp4",
+          "start_seconds": 0.0,
+          "duration_seconds": 100.0
+        },
+        {
+          "scene_id": "scn_002",
+          "asset_path": "assets/video/scn_002.mp4",
+          "start_seconds": 100.0,
+          "duration_seconds": 100.0
+        },
+        {
+          "scene_id": "scn_003",
+          "asset_path": "assets/video/scn_003.mp4",
+          "start_seconds": 200.0,
+          "duration_seconds": 100.0
+        },
+        {
+          "scene_id": "scn_004",
+          "asset_path": "assets/video/scn_004.mp4",
+          "start_seconds": 300.0,
+          "duration_seconds": 100.0
+        },
+        {
+          "scene_id": "scn_005",
+          "asset_path": "assets/video/scn_005.mp4",
+          "start_seconds": 400.0,
+          "duration_seconds": 100.0
+        },
+        {
+          "scene_id": "scn_006",
+          "asset_path": "assets/video/scn_006.mp4",
+          "start_seconds": 500.0,
+          "duration_seconds": 100.0
+        }
+      ],
+      "subtitle_path": "output/contoh_long.srt",
+      "render_status": "rendered"
+    },
+    "seo_metadata": {
+      "title": "[CONTOH] Lonceng di Desa Fiktif",
+      "description": "Cerita rekaan untuk menguji kontrak data.",
+      "tags": [
+        "legenda",
+        "misteri"
+      ],
+      "hashtags": [
+        "#legenda"
+      ],
+      "category": "entertainment",
+      "language": "id",
+      "thumbnail_text": "JANGAN DIHITUNG"
+    },
+    "quality_control": {
+      "verdict": "approved",
+      "checks": [
+        {
+          "check_id": "factual_accuracy",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "originality",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "policy_safety",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "audio",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "visual",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "duration",
+          "result": "pass",
+          "note": ""
+        },
+        {
+          "check_id": "metadata",
+          "result": "pass",
+          "note": ""
+        }
+      ],
+      "reviewed_by": "hybrid"
+    }
+  },
+  "errors": []
+}

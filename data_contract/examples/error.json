@@ -1,0 +1,8 @@
+{
+  "code": "tool_unavailable",
+  "message": "Mesin TTS tidak tersedia",
+  "severity": "error",
+  "skill_name": "voice_over",
+  "retryable": true,
+  "occurred_at": "2026-12-24T10:00:00+07:00"
+}

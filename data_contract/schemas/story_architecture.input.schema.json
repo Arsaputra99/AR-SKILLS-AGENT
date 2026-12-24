@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:story_architecture.input",
+  "title": "story_architecture input contract",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/schema_version"
+    },
+    "project_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/project_id"
+    },
+    "content_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/content_id"
+    },
+    "content_format": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/content_format"
+    },
+    "skill_name": {
+      "const": "story_architecture"
+    },
+    "status": {
+      "const": "success"
+    },
+    "created_at": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+    },
+    "config": {
+      "$ref": "urn:arsk:schema:1:project_config"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "content_strategy": {
+          "$ref": "urn:arsk:schema:1:content_strategy"
+        },
+        "research": {
+          "$ref": "urn:arsk:schema:1:research"
+        }
+      },
+      "required": [
+        "content_strategy",
+        "research"
+      ],
+      "additionalProperties": false
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "content_id",
+    "content_format",
+    "skill_name",
+    "status",
+    "created_at",
+    "config",
+    "payload",
+    "errors"
+  ],
+  "additionalProperties": false
+}

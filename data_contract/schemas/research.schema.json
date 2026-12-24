@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:research",
+  "title": "Research Data Schema",
+  "type": "object",
+  "properties": {
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "accessed_at": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+          }
+        },
+        "required": [
+          "source_id",
+          "title",
+          "url",
+          "accessed_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "legend",
+              "theory",
+              "disputed"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+            },
+            "minItems": 0
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "fact_id",
+          "statement",
+          "claim_type",
+          "source_ids",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "claim_type": {
+              "const": "fact"
+            }
+          },
+          "required": [
+            "claim_type"
+          ]
+        },
+        "then": {
+          "properties": {
+            "source_ids": {
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "topic",
+    "sources",
+    "facts",
+    "open_questions"
+  ],
+  "additionalProperties": false
+}

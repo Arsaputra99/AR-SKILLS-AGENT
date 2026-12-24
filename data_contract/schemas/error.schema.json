@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:error",
+  "title": "Error Handling Standard",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "invalid_json",
+        "schema_validation_failed",
+        "missing_dependency",
+        "cross_reference_failed",
+        "source_unverified",
+        "tool_unavailable",
+        "rate_limited",
+        "timeout",
+        "qc_rejected",
+        "internal_error"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "warning",
+        "error",
+        "fatal"
+      ]
+    },
+    "skill_name": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/skill_name"
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "occurred_at": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/timestamp"
+    },
+    "field_path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "severity",
+    "skill_name",
+    "retryable",
+    "occurred_at"
+  ],
+  "additionalProperties": false
+}

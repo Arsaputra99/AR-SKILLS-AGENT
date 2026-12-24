@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_long",
+  "content_format": "long",
+  "skill_name": "story_architecture",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "config": {
+    "schema_version": "1.0.0",
+    "project_id": "prj_ar_skills",
+    "project_name": "AR SKILLS PROJECT",
+    "niches": [
+      "horror",
+      "history",
+      "mystery",
+      "legends",
+      "warfare"
+    ],
+    "language": "id",
+    "locale": "id-ID",
+    "platform": "youtube",
+    "visual_style": "cinematic_realistic_3d_animation",
+    "formats": {
+      "long": {
+        "duration_seconds": 600,
+        "aspect_ratio": "16:9"
+      },
+      "short": {
+        "max_duration_seconds": 180,
+        "aspect_ratio": "9:16"
+      }
+    },
+    "automation": {
+      "level": "maximum",
+      "manual_publish_approval": true
+    },
+    "budget": {
+      "paid_api_required": false,
+      "monthly_cost_limit_myr": 0
+    }
+  },
+  "payload": {
+    "content_strategy": {
+      "selected_idea_id": "idea_001",
+      "working_title": "[CONTOH] Lonceng di Desa Fiktif",
+      "niche": "legends",
+      "target_audience": "Penonton Indonesia 18+",
+      "objective": "Menguji alur data",
+      "tone": "Misterius",
+      "target_duration_seconds": 600,
+      "key_questions": [
+        "Dari mana bunyi lonceng itu?"
+      ]
+    },
+    "research": {
+      "topic": "Lonceng di Desa Fiktif (rekaan)",
+      "sources": [
+        {
+          "source_id": "src_001",
+          "title": "Sumber contoh, bukan sumber nyata",
+          "url": "https://example.com/contoh",
+          "accessed_at": "2026-12-24T10:00:00+07:00"
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "fact_001",
+          "statement": "Dalam cerita rekaan ini, lonceng berbunyi tengah malam.",
+          "claim_type": "legend",
+          "source_ids": [
+            "src_001"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "open_questions": []
+    }
+  },
+  "errors": []
+}

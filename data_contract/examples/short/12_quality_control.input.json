@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_short",
+  "content_format": "short",
+  "skill_name": "quality_control",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "config": {
+    "schema_version": "1.0.0",
+    "project_id": "prj_ar_skills",
+    "project_name": "AR SKILLS PROJECT",
+    "niches": [
+      "horror",
+      "history",
+      "mystery",
+      "legends",
+      "warfare"
+    ],
+    "language": "id",
+    "locale": "id-ID",
+    "platform": "youtube",
+    "visual_style": "cinematic_realistic_3d_animation",
+    "formats": {
+      "long": {
+        "duration_seconds": 600,
+        "aspect_ratio": "16:9"
+      },
+      "short": {
+        "max_duration_seconds": 180,
+        "aspect_ratio": "9:16"
+      }
+    },
+    "automation": {
+      "level": "maximum",
+      "manual_publish_approval": true
+    },
+    "budget": {
+      "paid_api_required": false,
+      "monthly_cost_limit_myr": 0
+    }
+  },
+  "payload": {
+    "research": {
+      "topic": "Lonceng di Desa Fiktif (rekaan)",
+      "sources": [
+        {
+          "source_id": "src_001",
+          "title": "Sumber contoh, bukan sumber nyata",
+          "url": "https://example.com/contoh",
+          "accessed_at": "2026-12-24T10:00:00+07:00"
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "fact_001",
+          "statement": "Dalam cerita rekaan ini, lonceng berbunyi tengah malam.",
+          "claim_type": "legend",
+          "source_ids": [
+            "src_001"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "open_questions": []
+    },
+    "script_writing": {
+      "title": "[CONTOH] Lonceng di Desa Fiktif",
+      "language": "id",
+      "segments": [
+        {
+          "segment_id": "seg_001",
+          "section_id": "sec_001",
+          "narration": "Narasi contoh bagian 1. Konon, lonceng itu kembali berbunyi.",
+          "duration_seconds": 20.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "segment_id": "seg_002",
+          "section_id": "sec_002",
+          "narration": "Narasi contoh bagian 2. Konon, lonceng itu kembali berbunyi.",
+          "duration_seconds": 20.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        },
+        {
+          "segment_id": "seg_003",
+          "section_id": "sec_003",
+          "narration": "Narasi contoh bagian 3. Konon, lonceng itu kembali berbunyi.",
+          "duration_seconds": 20.0,
+          "fact_ids": [
+            "fact_001"
+          ]
+        }
+      ]
+    },
+    "voice_over": {
+      "voice": {
+        "engine": "piper",
+        "voice_name": "contoh_id",
+        "locale": "id-ID",
+        "rate": 1
+      },
+      "tracks": [
+        {
+          "track_id": "trk_001",
+          "segment_id": "seg_001",
+          "text": "Konon, jangan pernah menghitung bunyi loncengnya. Narasi contoh bagian 1. Konon, lonceng itu kembali berbunyi.",
+          "start_seconds": 0.0,
+          "duration_seconds": 20.0,
+          "audio_path": "assets/audio/trk_001.wav"
+        },
+        {
+          "track_id": "trk_002",
+          "segment_id": "seg_002",
+          "text": "Narasi contoh bagian 2. Konon, lonceng itu kembali berbunyi.",
+          "start_seconds": 20.0,
+          "duration_seconds": 20.0,
+          "audio_path": "assets/audio/trk_002.wav"
+        },
+        {
+          "track_id": "trk_003",
+          "segment_id": "seg_003",
+          "text": "Narasi contoh bagian 3. Konon, lonceng itu kembali berbunyi.",
+          "start_seconds": 40.0,
+          "duration_seconds": 20.0,
+          "audio_path": "assets/audio/trk_003.wav"
+        }
+      ]
+    },
+    "visual_prompt": {
+      "style": "cinematic_realistic_3d_animation",
+      "aspect_ratio": "9:16",
+      "characters": [
+        {
+          "character_id": "chr_001",
+          "name": "Penjaga",
+          "appearance": "Pria tua, jaket cokelat, membawa lentera"
+        }
+      ],
+      "prompts": [
+        {
+          "prompt_id": "vpr_001",
+          "segment_id": "seg_001",
+          "prompt": "Cinematic realistic 3D animation, desa berkabut, adegan 1",
+          "negative_prompt": "teks, watermark",
+          "character_ids": [
+            "chr_001"
+          ]
+        },
+        {
+          "prompt_id": "vpr_002",
+          "segment_id": "seg_002",
+          "prompt": "Cinematic realistic 3D animation, desa berkabut, adegan 2",
+          "negative_prompt": "teks, watermark",
+          "character_ids": [
+            "chr_001"
+          ]
+        },
+        {
+          "prompt_id": "vpr_003",
+          "segment_id": "seg_003",
+          "prompt": "Cinematic realistic 3D animation, desa berkabut, adegan 3",
+          "negative_prompt": "teks, watermark",
+          "character_ids": [
+            "chr_001"
+          ]
+        }
+      ]
+    },
+    "storyboard": {
+      "aspect_ratio": "9:16",
+      "scenes": [
+        {
+          "scene_id": "scn_001",
+          "prompt_id": "vpr_001",
+          "track_id": "trk_001",
+          "start_seconds": 0.0,
+          "duration_seconds": 20.0,
+          "shot_type": "wide",
+          "camera_motion": "dolly",
+          "transition": "fade"
+        },
+        {
+          "scene_id": "scn_002",
+          "prompt_id": "vpr_002",
+          "track_id": "trk_002",
+          "start_seconds": 20.0,
+          "duration_seconds": 20.0,
+          "shot_type": "wide",
+          "camera_motion": "dolly",
+          "transition": "fade"
+        },
+        {
+          "scene_id": "scn_003",
+          "prompt_id": "vpr_003",
+          "track_id": "trk_003",
+          "start_seconds": 40.0,
+          "duration_seconds": 20.0,
+          "shot_type": "wide",
+          "camera_motion": "dolly",
+          "transition": "fade"
+        }
+      ]
+    },
+    "video_editing": {
+      "output_path": "output/contoh_short.mp4",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_seconds": 60,
+      "timeline": [
+        {
+          "scene_id": "scn_001",
+          "asset_path": "assets/video/scn_001.mp4",
+          "start_seconds": 0.0,
+          "duration_seconds": 20.0
+        },
+        {
+          "scene_id": "scn_002",
+          "asset_path": "assets/video/scn_002.mp4",
+          "start_seconds": 20.0,
+          "duration_seconds": 20.0
+        },
+        {
+          "scene_id": "scn_003",
+          "asset_path": "assets/video/scn_003.mp4",
+          "start_seconds": 40.0,
+          "duration_seconds": 20.0
+        }
+      ],
+      "subtitle_path": "output/contoh_short.srt",
+      "render_status": "rendered"
+    },
+    "seo_metadata": {
+      "title": "[CONTOH] Lonceng di Desa Fiktif",
+      "description": "Cerita rekaan untuk menguji kontrak data.",
+      "tags": [
+        "legenda",
+        "misteri"
+      ],
+      "hashtags": [
+        "#legenda"
+      ],
+      "category": "entertainment",
+      "language": "id",
+      "thumbnail_text": "JANGAN DIHITUNG"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:video_editing",
+  "title": "Video Editing Schema",
+  "type": "object",
+  "properties": {
+    "output_path": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/relative_path"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 720
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 720
+    },
+    "fps": {
+      "enum": [
+        24,
+        25,
+        30,
+        60
+      ]
+    },
+    "duration_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene_id": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/item_id"
+          },
+          "asset_path": {
+            "$ref": "urn:arsk:schema:1:common#/$defs/relative_path"
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "scene_id",
+          "asset_path",
+          "start_seconds",
+          "duration_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "subtitle_path": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/relative_path"
+    },
+    "render_status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "rendered"
+      ]
+    }
+  },
+  "required": [
+    "output_path",
+    "aspect_ratio",
+    "width",
+    "height",
+    "fps",
+    "duration_seconds",
+    "timeline",
+    "subtitle_path",
+    "render_status"
+  ],
+  "additionalProperties": false
+}

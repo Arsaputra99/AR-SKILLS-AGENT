@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arsk:schema:1:project_config",
+  "title": "Project Configuration Schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/schema_version"
+    },
+    "project_id": {
+      "$ref": "urn:arsk:schema:1:common#/$defs/project_id"
+    },
+    "project_name": {
+      "const": "AR SKILLS PROJECT"
+    },
+    "niches": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:arsk:schema:1:common#/$defs/niche"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "language": {
+      "const": "id"
+    },
+    "locale": {
+      "const": "id-ID"
+    },
+    "platform": {
+      "const": "youtube"
+    },
+    "visual_style": {
+      "const": "cinematic_realistic_3d_animation"
+    },
+    "formats": {
+      "type": "object",
+      "properties": {
+        "long": {
+          "type": "object",
+          "properties": {
+            "duration_seconds": {
+              "const": 600
+            },
+            "aspect_ratio": {
+              "const": "16:9"
+            }
+          },
+          "required": [
+            "duration_seconds",
+            "aspect_ratio"
+          ],
+          "additionalProperties": false
+        },
+        "short": {
+          "type": "object",
+          "properties": {
+            "max_duration_seconds": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 180
+            },
+            "aspect_ratio": {
+              "const": "9:16"
+            }
+          },
+          "required": [
+            "max_duration_seconds",
+            "aspect_ratio"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "long",
+        "short"
+      ],
+      "additionalProperties": false
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "maximum",
+            "assisted"
+          ]
+        },
+        "manual_publish_approval": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "manual_publish_approval"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "paid_api_required": {
+          "const": false
+        },
+        "monthly_cost_limit_myr": {
+          "const": 0
+        }
+      },
+      "required": [
+        "paid_api_required",
+        "monthly_cost_limit_myr"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "niches",
+    "language",
+    "locale",
+    "platform",
+    "visual_style",
+    "formats",
+    "automation",
+    "budget"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_short",
+  "content_format": "short",
+  "skill_name": "content_strategy",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "selected_idea_id": "idea_001",
+    "working_title": "[CONTOH] Lonceng di Desa Fiktif",
+    "niche": "legends",
+    "target_audience": "Penonton Indonesia 18+",
+    "objective": "Menguji alur data",
+    "tone": "Misterius",
+    "target_duration_seconds": 60,
+    "key_questions": [
+      "Dari mana bunyi lonceng itu?"
+    ]
+  },
+  "errors": []
+}

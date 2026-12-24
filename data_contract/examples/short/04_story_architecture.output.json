@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_ar_skills",
+  "content_id": "cnt_contoh_short",
+  "content_format": "short",
+  "skill_name": "story_architecture",
+  "status": "success",
+  "created_at": "2026-12-24T10:00:00+07:00",
+  "data": {
+    "logline": "Bunyi lonceng mengusik sebuah desa rekaan.",
+    "structure": "hook-setup-rising-climax-resolution",
+    "sections": [
+      {
+        "section_id": "sec_001",
+        "purpose": "hook",
+        "summary": "Bagian 1",
+        "duration_seconds": 20.0,
+        "fact_ids": [
+          "fact_001"
+        ]
+      },
+      {
+        "section_id": "sec_002",
+        "purpose": "setup",
+        "summary": "Bagian 2",
+        "duration_seconds": 20.0,
+        "fact_ids": [
+          "fact_001"
+        ]
+      },
+      {
+        "section_id": "sec_003",
+        "purpose": "rising",
+        "summary": "Bagian 3",
+        "duration_seconds": 20.0,
+        "fact_ids": [
+          "fact_001"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}
