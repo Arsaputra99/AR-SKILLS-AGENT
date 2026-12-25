@@ -1,4 +1,6 @@
-# Test Report — ZIP 02 (2026-12-24)
+# Test Report — ZIP 02 (2026-12-24, riwayat v1.0.0)
+
+Hasil perbaikan v1.0.1 divalidasi oleh workflow `extract-repair-01-02.yml`.
 
 Dokumen valid diuji: 83. Variasi data rusak yang harus ditolak: 346.
 

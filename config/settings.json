@@ -6,6 +6,7 @@
     "sejarah",
     "perang",
     "misteri",
+    "legenda",
     "dokumenter"
   ],
   "api_budget": {
@@ -24,5 +25,13 @@
       "target_duration_seconds": 60
     }
   },
-  "automation_mode": "development"
+  "automation_mode": "development",
+  "niches": [
+    "horror",
+    "history",
+    "mystery",
+    "legends",
+    "warfare",
+    "documentary"
+  ]
 }

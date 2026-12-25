@@ -1,4 +1,4 @@
-# AR SKILLS PROJECT — ZIP 02: Data Contract (v1.0.0)
+# AR SKILLS AGENT — ZIP 02: Data Contract (v1.0.1)
 
 Standar data untuk 13 Skill. Hanya pustaka bawaan Python 3.10+, tanpa API berbayar.
 Semua isi ada di folder `data_contract/`, jadi tidak menimpa file ZIP 01.
@@ -60,12 +60,12 @@ Perubahan kompatibel (mis. field opsional baru) menaikkan 1.x. Perubahan yang me
 `urn:arsk:schema:2:` dan `schema_version` 2.0.0. Karena field asing ditolak, semua Skill harus memakai skema yang sama.
 
 ## Asumsi (mohon diperiksa)
-- Video panjang 16:9; Shorts 9:16, maksimal 180 dtk; toleransi total durasi ±5%.
+- Video panjang 16:9; Shorts 9:16, maksimal 60 dtk; toleransi total durasi ±5%.
 - Publishing butuh QC `approved` dan persetujuan manusia bila `manual_publish_approval` aktif.
 - Contoh memakai `privacy_status: private`.
 
 ## Integrasi
-- ZIP 01: belum diuji bersama karena file-nya tidak tersedia saat paket ini dibuat.
+- ZIP 01: diselaraskan dengan `config/settings.json`; diperiksa oleh `tests/test_foundation.py` di root.
 - ZIP 03: tiap Skill cukup membaca input tervalidasi dan menghasilkan envelope output.
 - ZIP 04: memakai `contracts.json`, `build_input`, `message`. Orchestrator tidak dibuat di sini.
 

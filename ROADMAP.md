@@ -2,6 +2,7 @@
 
 ## Fondasi
 - [x] Fondasi proyek
+- [x] Data Contract (ZIP 02)
 
 ## Skill
 - [ ] Skill 01: Trend Research

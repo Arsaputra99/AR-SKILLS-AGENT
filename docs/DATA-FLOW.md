@@ -1,25 +1,56 @@
-
 # Aliran Data
 
-Konsep tingkat tinggi. Kontrak JSON rinci belum ditetapkan.
+Sumber acuan: `data_contract/schemas/contracts.json`. Diagram ini mengikuti file tersebut.
 
 ```mermaid
 flowchart TD
-  IN[data/input] --> S1[01 Trend Research] --> S2[02 Content Strategy] --> S3[03 Research]
-  S3 --> S4[04 Story Architecture] --> S5[05 Script Writing] --> S6[06 Hook & Retention]
-  S6 --> S7[07 Voice Over]
-  S6 --> S8[08 Visual Prompt]
-  S7 --> S9[09 Storyboard]
+  S1[01 trend_research]
+  S2[02 content_strategy]
+  S3[03 research]
+  S4[04 story_architecture]
+  S5[05 script_writing]
+  S6[06 hook_retention]
+  S7[07 voice_over]
+  S8[08 visual_prompt]
+  S9[09 storyboard]
+  S10[10 video_editing]
+  S11[11 seo_metadata]
+  S12[12 quality_control]
+  S13[13 publishing]
+  S1 --> S2
+  S2 --> S3
+  S2 --> S4
+  S3 --> S4
+  S3 --> S5
+  S4 --> S5
+  S4 --> S6
+  S5 --> S6
+  S5 --> S7
+  S6 --> S7
+  S5 --> S8
+  S7 --> S8
+  S7 --> S9
   S8 --> S9
-  S9 --> S10[10 Video Editing] --> S11[11 SEO Metadata] --> S12[12 Quality Control]
-  S12 -->|lolos dan disetujui| S13[13 Publishing]
-  S12 -.->|perlu revisi| S5
-  S13 --> OUT[data/output]
+  S7 --> S10
+  S9 --> S10
+  S2 --> S11
+  S5 --> S11
+  S10 --> S11
+  S3 --> S12
+  S5 --> S12
+  S7 --> S12
+  S8 --> S12
+  S9 --> S12
+  S10 --> S12
+  S11 --> S12
+  S10 --> S13
+  S11 --> S13
+  S12 --> S13
 ```
 
 ## Prinsip Aliran
-1. Setiap proyek konten memiliki identitas unik yang dibawa di semua tahap.
+1. Setiap konten memiliki `project_id` dan `content_id` yang dibawa di semua tahap.
 2. Tiap tahap menyimpan hasilnya sendiri dan tidak menimpa hasil tahap lain.
 3. Data divalidasi sebelum dipakai tahap berikutnya.
 4. Sumber riset ikut terbawa agar klaim dapat diperiksa.
-5. Revisi dari Quality Control dapat diarahkan ke tahap mana pun yang bermasalah; garis putus-putus hanya contoh.
+5. Publishing butuh Quality Control `approved` dan persetujuan manusia bila diwajibkan.

@@ -9,13 +9,14 @@
   "config": {
     "schema_version": "1.0.0",
     "project_id": "prj_ar_skills",
-    "project_name": "AR SKILLS PROJECT",
+    "project_name": "AR SKILLS AGENT",
     "niches": [
       "horror",
       "history",
       "mystery",
       "legends",
-      "warfare"
+      "warfare",
+      "documentary"
     ],
     "language": "id",
     "locale": "id-ID",
@@ -27,7 +28,7 @@
         "aspect_ratio": "16:9"
       },
       "short": {
-        "max_duration_seconds": 180,
+        "max_duration_seconds": 60,
         "aspect_ratio": "9:16"
       }
     },

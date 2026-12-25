@@ -1,12 +1,12 @@
 # Arsitektur
 
-Dokumen ini menjelaskan rancangan. Belum ada bagian yang diimplementasikan.
+Dokumen ini menjelaskan rancangan. Yang sudah ada: fondasi dan Data Contract (`data_contract/`). Skill dan orchestrator belum dibuat.
 
 ## Arsitektur Modular
 Setiap skill punya satu tanggung jawab, berada di folder sendiri di dalam `skills/`, dan dapat diuji atau diganti tanpa mengubah skill lain.
 
 ## Input dan Output JSON
-Skill menerima data JSON dan menghasilkan data JSON. Output satu skill menjadi bahan input skill berikutnya. Struktur setiap data akan divalidasi dengan skema di `schemas/`. Kontrak rinci dibuat saat skill terkait dikerjakan.
+Skill menerima data JSON dan menghasilkan data JSON. Output satu skill menjadi bahan input skill berikutnya. Struktur setiap data akan divalidasi dengan skema di `data_contract/schemas/`.
 
 ## Hubungan Antar-skill
 Alur utama bersifat berurutan dari Trend Research sampai Publishing. Quality Control dapat mengembalikan hasil ke skill sebelumnya untuk diperbaiki. Skill tidak saling memanggil secara langsung.
